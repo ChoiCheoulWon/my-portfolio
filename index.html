@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나의 포트폴리오 & 블로그</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans KR"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            accent: {
+              DEFAULT: '#2563eb',
+              hover: '#1d4ed8',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .modal-backdrop {
+      backdrop-filter: blur(4px);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 antialiased">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2 font-bold text-lg tracking-tight hover:text-accent transition-colors">
+        <span class="w-8 h-8 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center text-sm font-bold">M</span>
+        <span>MySpace</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden sm:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#about" class="hover:text-slate-900 dark:hover:text-white transition-colors">소개</a>
+        <a href="#projects" class="hover:text-slate-900 dark:hover:text-white transition-colors">프로젝트</a>
+        <a href="#blog" class="hover:text-slate-900 dark:hover:text-white transition-colors">블로그</a>
+        <a href="#contact" class="hover:text-slate-900 dark:hover:text-white transition-colors">연락처</a>
+        <button id="themeToggleBtn" type="button" aria-label="테마 전환" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        </button>
+      </nav>
+
+      <!-- Mobile Actions -->
+      <div class="flex sm:hidden items-center gap-2">
+        <button id="themeToggleBtnMobile" type="button" aria-label="테마 전환" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        </button>
+        <button id="mobileMenuBtn" type="button" aria-label="메뉴 열기" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <nav id="mobileMenu" class="hidden sm:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#about" class="block py-2 text-slate-700 dark:text-slate-200 hover:text-accent mobile-link">소개</a>
+      <a href="#projects" class="block py-2 text-slate-700 dark:text-slate-200 hover:text-accent mobile-link">프로젝트</a>
+      <a href="#blog" class="block py-2 text-slate-700 dark:text-slate-200 hover:text-accent mobile-link">블로그</a>
+      <a href="#contact" class="block py-2 text-slate-700 dark:text-slate-200 hover:text-accent mobile-link">연락처</a>
+    </nav>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6">
+
+    <!-- Hero / About -->
+    <section id="about" class="py-16 sm:py-24 border-b border-slate-200 dark:border-slate-800">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-xs font-medium mb-6 border border-blue-200/70 dark:border-blue-800/70">
+          <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+          포트폴리오 · 개인 블로그 템플릿
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-tight text-slate-900 dark:text-white mb-5">
+          안녕하세요,<br />
+          만들고 기록하는 <span class="text-accent">메이커</span>입니다.
+        </h1>
+        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
+          이곳은 작업한 프로젝트와 공부하며 남긴 기록을 차곡차곡 모으는 공간입니다.
+          이 문구와 이름, 아래 카드 내용을 원하시는 대로 바꿔 바로 나만의 홈페이지로 완성해 보세요.
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="#projects" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors">
+            프로젝트 보기
+            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+          </a>
+          <a href="#blog" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            블로그 글 읽기
+          </a>
+        </div>
+      </div>
+
+      <!-- Highlights -->
+      <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+          <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">관심 분야</p>
+          <p class="text-sm font-semibold text-slate-900 dark:text-white">웹 개발 · UI 디자인 · 자동화</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+          <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">주요 도구</p>
+          <p class="text-sm font-semibold text-slate-900 dark:text-white">HTML/CSS · JS · GitHub</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+          <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">상태</p>
+          <p class="text-sm font-semibold text-slate-900 dark:text-white">사이드 프로젝트 협업 환영</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-16 sm:py-20 border-b border-slate-200 dark:border-slate-800">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">프로젝트</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">카드를 클릭하면 상세 설명과 사용 기술을 볼 수 있습니다.</p>
+        </div>
+        <div id="projectFilters" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="projectGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="py-16 sm:py-20 border-b border-slate-200 dark:border-slate-800">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">블로그</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">배운 내용과 프로젝트 회고를 정리한 글입니다.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="blogFilters" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <div id="blogList" class="space-y-4"></div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 sm:py-20">
+      <div class="p-6 sm:p-10 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="max-w-lg">
+          <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white mb-2">함께 이야기 나눠요</h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+            프로젝트 문의나 가벼운 인사 모두 환영합니다. 아래 이메일을 복사하거나 링크를 통해 연락해 주세요.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="copyEmailBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span id="emailText">hello@example.com</span>
+          </button>
+          <a href="#top" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            <i data-lucide="arrow-up" class="w-4 h-4"></i>
+            맨 위로
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <p>© 2026 MySpace. 샘플 데이터로 구성된 포트폴리오 템플릿입니다.</p>
+      <p>원하는 문구와 색상으로 언제든 수정할 수 있습니다.</p>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div id="projectModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl animate-fade-in">
+      <div id="projectModalBanner" class="h-44 sm:h-52 relative flex items-center justify-center overflow-hidden"></div>
+      <div class="p-6 sm:p-8">
+        <div class="flex items-start justify-between gap-4 mb-4">
+          <div>
+            <span id="projectModalCategory" class="inline-block text-xs font-semibold text-accent mb-2"></span>
+            <h3 id="projectModalTitle" class="text-2xl font-bold text-slate-900 dark:text-white"></h3>
+          </div>
+          <button id="closeProjectModalBtn" type="button" aria-label="닫기" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        <p id="projectModalDesc" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-6"></p>
+        <div class="grid grid-cols-2 gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 mb-6 text-sm">
+          <div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-1">진행 기간</p>
+            <p id="projectModalPeriod" class="font-semibold text-slate-900 dark:text-white"></p>
+          </div>
+          <div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-1">담당 역할</p>
+            <p id="projectModalRole" class="font-semibold text-slate-900 dark:text-white"></p>
+          </div>
+        </div>
+        <div class="mb-6">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">주요 구현 내용</h4>
+          <ul id="projectModalHighlights" class="space-y-2 text-sm text-slate-700 dark:text-slate-300 list-disc list-inside"></ul>
+        </div>
+        <div id="projectModalTags" class="flex flex-wrap gap-2 mb-6"></div>
+        <div class="flex justify-end">
+          <button id="closeProjectModalBtnBottom" type="button" class="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors">
+            닫기
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blog Reader Modal -->
+  <div id="blogModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="blogModalTitle">
+    <div class="w-full max-w-3xl max-h-[90vh] flex flex-col rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl animate-fade-in overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+          <span id="blogModalCategory" class="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 font-semibold text-slate-700 dark:text-slate-200"></span>
+          <span id="blogModalDate"></span>
+          <span id="blogModalReadTime"></span>
+        </div>
+        <button id="closeBlogModalBtn" type="button" aria-label="글 닫기" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <article class="overflow-y-auto px-6 sm:px-10 py-8 space-y-5">
+        <h2 id="blogModalTitle" class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white leading-snug"></h2>
+        <p id="blogModalSummary" class="text-base text-slate-500 dark:text-slate-400 leading-relaxed border-l-4 border-accent pl-4"></p>
+        <div id="blogModalContent" class="space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-7"></div>
+      </article>
+      <div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-950/60">
+        <button id="prevPostBtn" type="button" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-accent disabled:opacity-40 disabled:pointer-events-none">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          이전 글
+        </button>
+        <button id="nextPostBtn" type="button" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-accent disabled:opacity-40 disabled:pointer-events-none">
+          다음 글
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium shadow-lg animate-fade-in">
+    이메일 주소가 복사되었습니다.
+  </div>
+
+  <script>
+    const projects = [
+      {
+        id: 'proj-1',
+        title: '미니멀 할 일 관리 웹앱',
+        category: '웹앱',
+        summary: '복잡한 기능 없이 오늘 할 일에만 집중할 수 있도록 만든 가벼운 투두 리스트입니다.',
+        period: '2026.08 - 2026.09',
+        role: '기획 · 디자인 · 프론트엔드',
+        tags: ['HTML', 'Tailwind CSS', 'JavaScript'],
+        gradient: 'from-blue-600 to-indigo-600',
+        icon: 'check-square',
+        highlights: [
+          '완료·미완료 필터링과 우선순위 태그 기능을 한 화면에 구현했습니다.',
+          '브라우저 저장소를 활용해 새로고침해도 작성한 목록이 유지됩니다.',
+          '모바일 환경에서 한 손으로 조작하기 편한 큰 버튼 간격을 적용했습니다.'
+        ]
+      },
+      {
+        id: 'proj-2',
+        title: '독서 기록 아카이브',
+        category: '디자인',
+        summary: '읽은 책의 인상 깊은 문장과 별점을 카드 형태로 정리해 검색하는 개인 서재입니다.',
+        period: '2026.06 - 2026.07',
+        role: 'UI 디자인 · 퍼블리싱',
+        tags: ['CSS Grid', 'Responsive UI', 'Typography'],
+        gradient: 'from-emerald-600 to-teal-600',
+        icon: 'book-open',
+        highlights: [
+          '장르별 색상 라벨을 적용해 목록이 많아져도 한눈에 구분됩니다.',
+          '제목·저자 실시간 검색으로 원하는 책 기록을 빠르게 찾을 수 있습니다.',
+          '긴 문장을 편안하게 읽을 수 있도록 행간과 여백을 세심하게 조정했습니다.'
+        ]
+      },
+      {
+        id: 'proj-3',
+        title: '원페이지 브랜드 랜딩 페이지',
+        category: '웹사이트',
+        summary: '소규모 작업실 소개와 문의 안내를 간결하게 담은 반응형 홍보 페이지입니다.',
+        period: '2026.04 - 2026.05',
+        role: '기획 · 웹 제작',
+        tags: ['Landing Page', 'SEO', 'Cloudflare Pages'],
+        gradient: 'from-slate-800 to-slate-600',
+        icon: 'layout',
+        highlights: [
+          '핵심 메시지와 행동 유도 버튼(CTA)을 첫 화면에 배치했습니다.',
+          '이미지 용량을 줄여 모바일 환경에서도 1초 내외로 빠르게 열립니다.',
+          '무료 정적 호스팅을 활용해 유지비 없이 안정적으로 운영 중입니다.'
+        ]
+      }
+    ];
+
+    const blogPosts = [
+      {
+        id: 'post-1',
+        title: '코딩을 몰라도 바이브코딩으로 첫 홈페이지 띄우는 흐름',
+        category: '개발 기록',
+        date: '2026.11.12',
+        readTime: '3분 읽기',
+        summary: '복잡한 문법을 외우는 대신 원하는 화면을 말로 정리하고, 무료 호스팅으로 공개하기까지의 핵심 순서를 정리했습니다.',
+        paragraphs: [
+          '처음 홈페이지를 만들겠다고 마음먹으면 HTML, CSS, JavaScript부터 서버, 도메인까지 알아야 할 용어가 쏟아집니다. 하지만 요즘은 만들고 싶은 화면을 의사코드처럼 편하게 적어 두고 코드로 옮겨 가며 배우는 방식이 훨씬 빠릅니다.',
+          '핵심은 처음부터 완벽한 기능을 욕심내지 않는 것입니다. 상단 메뉴, 자기소개, 프로젝트 카드 3개, 연락처처럼 꼭 필요한 화면만 먼저 만들어 띄워 보세요. 눈앞에 결과물이 보이면 수정하고 싶은 부분이 자연스럽게 떠오릅니다.',
+          '호스팅 역시 큰돈을 쓸 필요가 없습니다. GitHub Pages나 Cloudflare Pages 같은 정적 호스팅을 쓰면 기본 주소로 0원에 공개할 수 있고, 나중에 나만의 주소가 필요해질 때만 도메인을 연결하면 됩니다.'
+        ]
+      },
+      {
+        id: 'post-2',
+        title: '깔끔한 포트폴리오 디자인을 만드는 3가지 여백 원칙',
+        category: '디자인',
+        date: '2026.10.28',
+        readTime: '4분 읽기',
+        summary: '화려한 효과 없이도 정돈되고 신뢰감 있는 페이지를 만드는 정렬, 간격, 대비 활용법을 공유합니다.',
+        paragraphs: [
+          '초보자가 만든 페이지가 어수선해 보이는 가장 흔한 이유는 글씨와 박스 사이의 여백이 부족하기 때문입니다. 섹션 위아래에 넉넉한 여백을 주는 것만으로도 페이지 전체의 인상이 크게 달라집니다.',
+          '두 번째는 색상을 절제하는 것입니다. 배경색, 기본 글자색 외에 강조색은 딱 한 가지만 정해 버튼이나 링크에만 쓰면 방문자의 시선이 자연스럽게 중요한 요소로 모입니다.',
+          '마지막으로 본문 폭을 너무 넓게 퍼뜨리지 마세요. PC 화면에서도 글 한 줄이 너무 길면 읽기 피곤하므로 최대 폭을 1,000px 내외로 제한하고 중앙 정렬하는 것이 안정적입니다.'
+        ]
+      },
+      {
+        id: 'post-3',
+        title: '프로젝트를 끝까지 완성하기 위한 작은 체크리스트',
+        category: '회고',
+        date: '2026.09.15',
+        readTime: '2분 읽기',
+        summary: '중도에 흐지부지되기 쉬운 개인 사이드 프로젝트를 실제로 공개까지 마무리한 경험을 기록했습니다.',
+        paragraphs: [
+          '혼자 만드는 프로젝트는 마감 기한이 없기 때문에 기능을 하나씩 추가하다가 지쳐 멈추기 쉽습니다. 이번 작업에서는 "이번 주말 안에 링크를 공유할 수 있는 상태"를 목표로 범위를 크게 줄였습니다.',
+          '배포 직전에는 모바일 화면에서 글씨가 잘리지 않는지, 모든 버튼과 링크가 실제로 작동하는지, 오타는 없는지 딱 세 가지만 점검했습니다.',
+          '완성도 높은 큰 프로젝트 하나보다 실제로 열리고 동작하는 작은 결과물 두세 개가 포트폴리오에서는 훨씬 설득력이 있습니다.'
+        ]
+      }
+    ];
+
+    let activeProjectCategory = '전체';
+    let activeBlogCategory = '전체';
+    let currentPostIndex = 0;
+
+    function getUniqueCategories(items) {
+      return ['전체', ...new Set(items.map(item => item.category))];
+    }
+
+    function renderFilterButtons(containerId, categories, active, onSelect) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      categories.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = cat;
+        const isActive = cat === active;
+        btn.className = isActive
+          ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 transition-colors'
+          : 'px-3.5 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-500 transition-colors';
+        btn.addEventListener('click', () => onSelect(cat));
+        container.appendChild(btn);
+      });
+    }
+
+    function renderProjects() {
+      renderFilterButtons(
+        'projectFilters',
+        getUniqueCategories(projects),
+        activeProjectCategory,
+        (cat) => {
+          activeProjectCategory = cat;
+          renderProjects();
+        }
+      );
+
+      const grid = document.getElementById('projectGrid');
+      const filtered = activeProjectCategory === '전체'
+        ? projects
+        : projects.filter(p => p.category === activeProjectCategory);
+
+      grid.innerHTML = filtered.map(proj => `
+        <article data-project-id="${proj.id}" class="group cursor-pointer rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 overflow-hidden hover:border-slate-400 dark:hover:border-slate-600 hover:-translate-y-0.5 hover:shadow-md transition-all flex flex-col">
+          <div class="h-36 bg-gradient-to-br ${proj.gradient} flex items-center justify-center relative">
+            <i data-lucide="${proj.icon}" class="w-10 h-10 text-white/90 group-hover:scale-110 transition-transform"></i>
+            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-white text-xs font-medium">${proj.category}</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2 group-hover:text-accent transition-colors">${proj.title}</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2 mb-4 flex-1">${proj.summary}</p>
+            <div class="flex flex-wrap gap-1.5 mt-auto">
+              ${proj.tags.map(tag => `<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium">${tag}</span>`).join('')}
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('article[data-project-id]').forEach(card => {
+        card.addEventListener('click', () => openProjectModal(card.dataset.projectId));
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openProjectModal(projectId) {
+      const proj = projects.find(p => p.id === projectId);
+      if (!proj) return;
+
+      const banner = document.getElementById('projectModalBanner');
+      banner.className = `h-44 sm:h-52 relative flex items-center justify-center overflow-hidden bg-gradient-to-br ${proj.gradient}`;
+      banner.innerHTML = `<i data-lucide="${proj.icon}" class="w-14 h-14 text-white/90"></i>`;
+
+      document.getElementById('projectModalCategory').textContent = proj.category;
+      document.getElementById('projectModalTitle').textContent = proj.title;
+      document.getElementById('projectModalDesc').textContent = proj.summary;
+      document.getElementById('projectModalPeriod').textContent = proj.period;
+      document.getElementById('projectModalRole').textContent = proj.role;
+      document.getElementById('projectModalHighlights').innerHTML = proj.highlights
+        .map(h => `<li>${h}</li>`)
+        .join('');
+      document.getElementById('projectModalTags').innerHTML = proj.tags
+        .map(tag => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium">${tag}</span>`)
+        .join('');
+
+      document.getElementById('projectModal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeProjectModal() {
+      document.getElementById('projectModal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function renderBlog() {
+      renderFilterButtons(
+        'blogFilters',
+        getUniqueCategories(blogPosts),
+        activeBlogCategory,
+        (cat) => {
+          activeBlogCategory = cat;
+          renderBlog();
+        }
+      );
+
+      const list = document.getElementById('blogList');
+      const filtered = activeBlogCategory === '전체'
+        ? blogPosts
+        : blogPosts.filter(p => p.category === activeBlogCategory);
+
+      list.innerHTML = filtered.map(post => `
+        <article data-post-id="${post.id}" class="group cursor-pointer p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-2 max-w-2xl">
+            <div class="flex items-center gap-2.5 text-xs text-slate-500 dark:text-slate-400">
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 font-semibold text-slate-700 dark:text-slate-200">${post.category}</span>
+              <span>${post.date}</span>
+              <span>·</span>
+              <span>${post.readTime}</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-accent transition-colors">${post.title}</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${post.summary}</p>
+          </div>
+          <div class="inline-flex items-center gap-1 text-sm font-semibold text-accent shrink-0">
+            읽기
+            <i data-lucide="chevron-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i>
+          </div>
+        </article>
+      `).join('');
+
+      list.querySelectorAll('article[data-post-id]').forEach(card => {
+        card.addEventListener('click', () => openBlogModal(card.dataset.postId));
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openBlogModal(postId) {
+      const idx = blogPosts.findIndex(p => p.id === postId);
+      if (idx === -1) return;
+      currentPostIndex = idx;
+      const post = blogPosts[idx];
+
+      document.getElementById('blogModalCategory').textContent = post.category;
+      document.getElementById('blogModalDate').textContent = post.date;
+      document.getElementById('blogModalReadTime').textContent = post.readTime;
+      document.getElementById('blogModalTitle').textContent = post.title;
+      document.getElementById('blogModalSummary').textContent = post.summary;
+      document.getElementById('blogModalContent').innerHTML = post.paragraphs
+        .map(p => `<p>${p}</p>`)
+        .join('');
+
+      document.getElementById('prevPostBtn').disabled = idx === 0;
+      document.getElementById('nextPostBtn').disabled = idx === blogPosts.length - 1;
+
+      document.getElementById('blogModal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeBlogModal() {
+      document.getElementById('blogModal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function applyTheme(dark) {
+      document.documentElement.classList.toggle('dark', dark);
+      try {
+        localStorage.setItem('theme', dark ? 'dark' : 'light');
+      } catch (e) {}
+    }
+
+    function initTheme() {
+      let isDark = false;
+      try {
+        isDark = localStorage.getItem('theme') === 'dark';
+      } catch (e) {}
+      applyTheme(isDark);
+    }
+
+    function toggleTheme() {
+      applyTheme(!document.documentElement.classList.contains('dark'));
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2200);
+    }
+
+    function copyEmail() {
+      const email = document.getElementById('emailText').textContent.trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email)
+          .then(() => showToast('이메일 주소가 복사되었습니다.'))
+          .catch(() => fallbackCopy(email));
+      } else {
+        fallbackCopy(email);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const input = document.createElement('textarea');
+      input.value = text;
+      input.style.position = 'fixed';
+      input.style.opacity = '0';
+      document.body.appendChild(input);
+      input.select();
+      try {
+        document.execCommand('copy');
+        showToast('이메일 주소가 복사되었습니다.');
+      } catch (e) {
+        showToast('복사에 실패했습니다. 직접 선택해 주세요.');
+      }
+      document.body.removeChild(input);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderProjects();
+      renderBlog();
+
+      document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+      document.getElementById('themeToggleBtnMobile').addEventListener('click', toggleTheme);
+
+      const mobileMenu = document.getElementById('mobileMenu');
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      mobileMenu.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      document.getElementById('closeProjectModalBtn').addEventListener('click', closeProjectModal);
+      document.getElementById('closeProjectModalBtnBottom').addEventListener('click', closeProjectModal);
+      document.getElementById('projectModal').addEventListener('click', (e) => {
+        if (e.target.id === 'projectModal') closeProjectModal();
+      });
+
+      document.getElementById('closeBlogModalBtn').addEventListener('click', closeBlogModal);
+      document.getElementById('blogModal').addEventListener('click', (e) => {
+        if (e.target.id === 'blogModal') closeBlogModal();
+      });
+
+      document.getElementById('prevPostBtn').addEventListener('click', () => {
+        if (currentPostIndex > 0) openBlogModal(blogPosts[currentPostIndex - 1].id);
+      });
+      document.getElementById('nextPostBtn').addEventListener('click', () => {
+        if (currentPostIndex < blogPosts.length - 1) openBlogModal(blogPosts[currentPostIndex + 1].id);
+      });
+
+      document.getElementById('copyEmailBtn').addEventListener('click', copyEmail);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeProjectModal();
+          closeBlogModal();
+        }
+      });
+
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
